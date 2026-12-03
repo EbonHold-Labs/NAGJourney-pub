@@ -12,6 +12,8 @@ from scripts import upload_curseforge
 VERSION = "1.0.6"
 LEGACY = ("NAGJourney", "NAGJourneyTerrainData")
 SPLIT = ("NAGJourney", "NAGJourneyTerrainData0", "NAGJourneyTerrainData1", "NAGJourneyTerrainData2991")
+QUEST_STEPS = (*SPLIT, "NAGJourneyQuestStepsData")
+QUEST_ROUTES = (*QUEST_STEPS, "NAGJourneyDungeonRoutesData", "NAGJourneyTier05RoutesData")
 
 
 class PackageLayoutTest(unittest.TestCase):
@@ -46,12 +48,27 @@ class PackageLayoutTest(unittest.TestCase):
     def test_split_layout(self):
         self.validate(SPLIT)
 
+    def test_quest_steps_layout(self):
+        self.validate(QUEST_STEPS)
+
+    def test_quest_routes_layout(self):
+        self.validate(QUEST_ROUTES)
+
+    def test_unexpected_addon_with_matching_manifest_and_checksum(self):
+        for layout in (LEGACY, SPLIT, QUEST_STEPS, QUEST_ROUTES):
+            with self.subTest(layout=layout), self.assertRaisesRegex(ValueError, "invalid contents"):
+                self.validate((*layout, "UnexpectedAddon"))
+
     def test_incomplete_or_mixed_layout(self):
-        for folders in (SPLIT[:-1], (*SPLIT, LEGACY[1]), (*SPLIT, "UnexpectedAddon")):
+        for folders in (SPLIT[:-1], (*SPLIT, LEGACY[1]), QUEST_ROUTES[:-1],
+                        (*QUEST_STEPS, QUEST_ROUTES[-1])):
             with self.subTest(folders=folders), self.assertRaisesRegex(ValueError, "invalid contents"):
                 self.validate(folders)
 
-    def test_each_split_toc_requires_matching_version(self):
-        for folder in SPLIT:
-            with self.subTest(folder=folder), self.assertRaisesRegex(ValueError, f"{folder} has unexpected Version"):
-                self.validate(SPLIT, wrong_version=folder)
+    def test_each_toc_requires_matching_version(self):
+        for layout in (LEGACY, SPLIT, QUEST_STEPS, QUEST_ROUTES):
+            for folder in layout:
+                with self.subTest(layout=layout, folder=folder), self.assertRaisesRegex(
+                    ValueError, f"{folder} has unexpected Version"
+                ):
+                    self.validate(layout, wrong_version=folder)

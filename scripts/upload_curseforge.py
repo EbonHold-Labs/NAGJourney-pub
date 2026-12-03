@@ -17,6 +17,22 @@ TAG = re.compile(r"v(\d+\.\d+\.\d+)(-beta\d+)?")
 PACKAGE_LAYOUTS = (
     {"NAGJourney", "NAGJourneyTerrainData"},
     {"NAGJourney", "NAGJourneyTerrainData0", "NAGJourneyTerrainData1", "NAGJourneyTerrainData2991"},
+    {
+        "NAGJourney",
+        "NAGJourneyQuestStepsData",
+        "NAGJourneyTerrainData0",
+        "NAGJourneyTerrainData1",
+        "NAGJourneyTerrainData2991",
+    },
+    {
+        "NAGJourney",
+        "NAGJourneyDungeonRoutesData",
+        "NAGJourneyQuestStepsData",
+        "NAGJourneyTerrainData0",
+        "NAGJourneyTerrainData1",
+        "NAGJourneyTerrainData2991",
+        "NAGJourneyTier05RoutesData",
+    },
 )
 
 
