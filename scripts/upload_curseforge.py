@@ -33,6 +33,16 @@ PACKAGE_LAYOUTS = (
         "NAGJourneyTerrainData2991",
         "NAGJourneyTier05RoutesData",
     },
+    {
+        "NAGJourney",
+        "NAGJourneyAttunementRoutesData",
+        "NAGJourneyDungeonRoutesData",
+        "NAGJourneyQuestStepsData",
+        "NAGJourneyTerrainData0",
+        "NAGJourneyTerrainData1",
+        "NAGJourneyTerrainData2991",
+        "NAGJourneyTier05RoutesData",
+    },
 )
 
 
