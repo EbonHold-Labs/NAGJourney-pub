@@ -53,6 +53,21 @@ Maintainers publish `NAGJourney-<version>.zip` with the same version in all
 addon TOCs. Stable tags use `v<major>.<minor>.<patch>`; beta tags use
 `v<major>.<minor>.<patch>-beta<number>` and are marked as prereleases.
 
+After the route-layout migration, prepare a dual release in the source checkout:
+`python Tools/build_dual_release.py --version <version> --output <fresh-directory>`.
+The canonical split ZIP and opt-in `NAGJourney-<version>-merged-routes.zip`
+each require their own matching `-manifest.json` and `.sha256` files.
+The manifest's exact source commit and release version bind both package layouts.
+Before creating or publishing any release, run the private offline check here:
+
+`python scripts/upload_curseforge.py --verify-local <fresh-directory> --tag v<version> --require-dual`
+
+Do not substitute the merged ZIP for the canonical file; old Helper and
+CurseForge continue selecting only the canonical split ZIP. Historical releases
+without an alternative retain their original canonical-only validation.
+The publishing workflow verifies both complete asset trios when a merged one is present,
+before creating an upload reservation or calling the CurseForge upload endpoint.
+
 ## CurseForge publishing
 
 Set `CURSEFORGE_PROJECT_ID` as a repository Actions variable and
